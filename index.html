@@ -261,7 +261,7 @@
       </div>
       <div class="q">
         <label for="ig"><b>5.</b>Tu Instagram</label>
-        <input id="ig" type="text" autocapitalize="off" autocorrect="off" placeholder="@usuario">
+        <input id="ig" type="text" autocapitalize="off" autocorrect="off" placeholder="@usuario (o escribe: no tengo)">
       </div>
       <button type="submit" class="btn" id="enviar">
         <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.9 1 .9-4.8-.3-.4C5.2 18.3 4.7 16.7 4.7 15 4.7 8.8 9.8 3.7 16 3.7S27.3 8.8 27.3 15 22.2 24.8 16 24.8zm6.6-8.2c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.5-.7.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.5 3.8 6 5.3.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.8 2.4-1.7.3-.8.3-1.6.2-1.7-.1-.2-.3-.3-.7-.4z"/></svg>
@@ -328,7 +328,7 @@
     if(!nombre||!sel.exp||!sel.disp||!zona||!ig){
       aviso.textContent='Por favor contesta las 5 preguntas.'; aviso.className='aviso warn'; return;
     }
-    if(ig && !ig.startsWith('@') && !ig.includes('instagram.com')) ig='@'+ig;
+    if(ig && !/no tengo/i.test(ig) && !ig.startsWith('@') && !ig.includes('instagram.com')) ig='@'+ig;
     const msg=
 `Hola, quiero aplicar a la vacante de *Centro de Mando* en Mondou Manzanillo.
 
